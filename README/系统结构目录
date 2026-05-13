@@ -1,0 +1,47 @@
+auto_test_system/
+├── main.py
+├── requirements.txt
+├── README.md
+├── assets/
+│   └── logo.png
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   └── test_config.json
+├── core/
+│   ├── __init__.py
+│   ├── logger.py
+│   ├── utils.py
+│   └── config_loader.py
+├── instruments/
+│   ├── __init__.py
+│   ├── visa_manager.py
+│   ├── instrument_factory.py
+│   ├── fsva_driver.py
+│   ├── siggen_driver.py
+│   ├── fake_fsva.py
+│   └── fake_siggen.py
+├── dut/
+│   ├── __init__.py
+│   └── dut_controller.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_base.py
+│   ├── spectrum_scan_test.py
+│   ├── marker_test.py
+│   ├── siggen_fsva_path_test.py
+│   ├── test_controller.py
+│   └── scpi_sequences/
+│       ├── __init__.py
+│       ├── spectrum_scan_scpi.py
+│       ├── marker_test_scpi.py
+│       └── siggen_fsva_path_scpi.py
+├── reports/
+│   ├── __init__.py
+│   ├── report_models.py
+│   ├── pdf_report.py
+│   └── summary_writer.py
+└── output/
+    ├── images/
+    ├── pdf/
+    └── summary/

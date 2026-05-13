@@ -1,0 +1,39 @@
+运行方法
+1. 安装依赖
+pip install -r requirements.txt
+
+2. 运行主程序
+python main.py
+或在 PyCharm 中直接运行 main.py
+
+3. 输出结果
+运行后将在以下目录输出：
+output/images/
+保存测试曲线图
+output/pdf/
+保存测试报告 PDF
+
+5. 如何切换真仪器/假仪器
+在 config/test_config.json 中修改：
+"use_fake_instrument": true
+    true：使用假仪器
+    false：连接真实仪器
+如果使用真实仪器，请确保：
+    仪器已联网或已连接
+    VISA 环境已安装
+    fsva_visa_resource 正确
+6. 如何增加新的测试脚本
+步骤1
+在 tests/ 目录新建脚本，例如：
+    obw_test.py
+    acp_test.py
+步骤2
+继承 TestBase 并实现 run()
+步骤3
+在 tests/test_controller.py 中注册
+步骤4
+在 config/test_config.json 中添加测试名到 enabled_tests
+
+读取 JSON 配置文件
+config/test_config.json
+core/config_loader.py

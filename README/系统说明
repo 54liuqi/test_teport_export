@@ -1,0 +1,42 @@
+# 自动测试系统增强版示例工程
+## 1. 简介
+本工程是一个适合 PyCharm 使用的模块化自动测试系统示例，支持：
+
+- VISA SCPI 仪器查找与连接
+- 假仪器模式（无真实仪器可运行）
+- DUT 上位机控制示例
+- 自动测试模块
+- 自动测试控制模块
+- PDF 报告输出模块
+- JSON 配置文件读取
+- 多测试项独立 PDF 输出
+
+### 2.1 假仪器模式
+通过 JSON 配置：
+```json
+"use_fake_instrument": true
+
+当前包含两个测试示例：
+    spectrum_scan_test
+        频谱扫描测试
+        可重复多次采样
+        一个测试内多个结果写入同一个 PDF
+marker_test
+    峰值 Marker 测试
+    单独输出 PDF
+如果 JSON 中按顺序执行多个测试项，则每个测试项输出独立 PDF。
+
+JSON 配置
+系统通过 config/test_config.json 管理：
+    是否启用假仪器
+    仪器 VISA 地址
+    执行哪些测试
+    各测试参数
+    公司名称
+    Logo 路径
+
+关于 `assets/logo.png`
+你可以自己放一个 logo 图片到：assets/logo.png
+如果暂时没有 logo：可以先建一个空白图片或者把 JSON 中 logo_path 改为空字符串 ""
+例如：
+"logo_path": ""系统仍可运行。

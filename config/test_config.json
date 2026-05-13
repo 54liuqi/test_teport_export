@@ -1,0 +1,40 @@
+{
+  "system": {
+    "company_name": "Demo Test Company",
+    "use_fake_instrument": false,
+    "logo_path": "assets/logo.png"
+  },
+  "instruments": {
+    "fsva_1": {
+      "type": "fsva",
+      "visa_resource": "TCPIP0::192.168.171.91::inst0::INSTR",
+      "timeout_ms": 5000,
+      "description": "真实FSVA"
+    },
+    "smw_1": {
+      "type": "smw200a",
+      "visa_resource": "TCPIP0::192.168.171.92::inst0::INSTR",
+      "timeout_ms": 5000,
+      "description": "真实SMW200A"
+    }
+  },
+  "tests": {
+    "enabled_tests": [
+      "spectrum_scan_test",
+      "marker_test",
+      "smw_fsva_obw_test"
+    ]
+  },
+  "test_instruments": {
+    "spectrum_scan_test": {
+      "fsva": "fsva_1"
+    },
+    "marker_test": {
+      "fsva": "fsva_1"
+    },
+    "smw_fsva_obw_test": {
+      "fsva": "fsva_1",
+      "smw": "smw_1"
+    }
+  }
+}
