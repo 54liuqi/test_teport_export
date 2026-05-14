@@ -14,10 +14,15 @@
     - 保存仪器屏幕截图
 
 说明：
-    不同 FSVA 固件版本在截图 SCPI 上可能略有差异，
-    当前实现优先尝试 HCOP:DATA? 方式。
+    当前截图实现采用：
+        1. MMEM:NAME 指定仪器内部截图文件名
+        2. HCOP:IMM1 触发截图保存
+        3. MMEM:DATA? 读取仪器内部截图文件
+    当前临时截图目录固定为：
+        C:\R_S\
 """
 
+import os
 import time
 
 
@@ -105,12 +110,32 @@ class FSVADriver:
     def save_screenshot(self, image_path):
         """
         说明：
-            保存频谱仪当前屏幕截图到本地 PNG 文件。
-            若当前固件不支持该方式，会抛异常，由上层测试脚本处理。
-        """
-        self.inst.write("HCOP:DEV:LANG PNG")
-        data = self.inst.query_binary_values("HCOP:DATA?", datatype='B', container=bytes)
+            使用 FSVA 本地文件保存 + 远程读取方式抓屏。
 
+        流程：
+            1. 在仪器内部 C:\\R_S\\ 目录下定义一个临时 PNG 文件路径
+            2. 执行硬拷贝保存到该文件
+            3. 使用 MMEM:DATA? 读回文件二进制数据
+            4. 保存到本地 image_path
+        """
+        remote_file = r"C:\R_S\temp_fsva_screen.png"
+
+        # 1. 设置截图文件名
+        self.inst.write(f"MMEM:NAME '{remote_file}'")
+
+        # 2. 触发硬拷贝
+        self.inst.write("HCOP:IMM1")
+        self.inst.query("*OPC?")
+
+        # 3. 从仪器读取文件二进制内容
+        data = self.inst.query_binary_values(
+            f"MMEM:DATA? '{remote_file}'",
+            datatype='B',
+            container=bytes
+        )
+
+        # 4. 保存到本地
+        os.makedirs(os.path.dirname(image_path), exist_ok=True)
         with open(image_path, "wb") as f:
             f.write(data)
 
